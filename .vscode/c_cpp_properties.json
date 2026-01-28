@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "defines": [],
+            "compilerPath": "g++",
+            "cStandard": "c17",
+            "cppStandard": "cpp20",
+            "intelliSenseMode": "gcc-x64"
+        }
+    ],
+    "version": 4
+}
