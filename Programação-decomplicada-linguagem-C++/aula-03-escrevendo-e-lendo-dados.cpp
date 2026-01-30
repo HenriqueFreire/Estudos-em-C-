@@ -11,7 +11,7 @@ int main() {
     double preco = 19.99;
     std::cout << "O preço é: R$" << preco << std::endl; // Imprime double
 
-    std::cout << "\n"; // Imprime uma linha em branco
+    std::cout << '\n'; // Imprime uma linha em branco
 
     // --- 2. Entrada de Dados (Leitura) do Console com std::cin ---
     std::cout << "--- Leitura do Console (std::cin) ---" << std::endl;
@@ -35,7 +35,7 @@ int main() {
     std::getline(std::cin, nome); // Lê uma linha inteira, incluindo espaços
     std::cout << "Olá, " << nome << "!" << std::endl;
 
-    std::cout << "\n";
+    std::cout << '\n';
 
     // --- 3. Escrita de Dados para um Arquivo com std::ofstream ---
     std::cout << "--- Escrita para Arquivo (std::ofstream) ---" << std::endl;
@@ -54,7 +54,7 @@ int main() {
         std::cerr << "Erro ao abrir o arquivo para escrita!" << std::endl;
     }
 
-    std::cout << "\n";
+    std::cout << '\n';
 
     // --- 4. Leitura de Dados de um Arquivo com std::ifstream ---
     std::cout << "--- Leitura de Arquivo (std::ifstream) ---" << std::endl;
@@ -74,7 +74,7 @@ int main() {
         std::cerr << "Erro ao abrir o arquivo para leitura!" << std::endl;
     }
 
-    std::cout << "\n";
+    std::cout << '\n';
 
     // --- 5. Escrita em Modo de Anexar (Append) ---
     std::cout << "--- Escrita em Modo de Anexar (std::ofstream::app) ---" << std::endl;
@@ -89,7 +89,7 @@ int main() {
         std::cerr << "Erro ao abrir o arquivo para anexar!" << std::endl;
     }
 
-    std::cout << "\n";
+    std::cout << '\n';
 
     // --- 6. Leitura do Arquivo Atualizado ---
     std::cout << "--- Leitura do Arquivo Atualizado ---" << std::endl;
