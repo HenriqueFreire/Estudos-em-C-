@@ -1,5 +1,5 @@
 {
-  description = "Ambiente de Estudos C++ Moderno para SRE";
+  description = "Ambiente de Estudos C++ Moderno";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -7,21 +7,31 @@
 
   outputs = { self, nixpkgs }:
     let
-      system = "x86_64-linux"; 
+      system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
     in {
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = with pkgs; [
-          pkgs.gcc
-          pkgs.gdb
-          pkgs.cmake
-          pkgs.clang-tools
+          # Compiladores e Ferramentas de Build
+          gcc
+          cmake
+          clang-tools 
            
-          # Debug e Performance (O kit do SRE)
+          # Frameworks de Teste (Recomendação Coding Jesus)
+          gtest # Google Test - O padrão para sistemas robustos
+          
+          # Debug e Performance (O kit do "Cracked Dev")
           gdb             
           valgrind        
-          cppcheck        
+          cppcheck
           
+          # Profiling de Baixa Latência
+          linuxPackages.perf
+          hotspot             
+          
+          # Utilidades de Terminal
+          #tmux
+          #vim
         ];
 
         shellHook = ''
