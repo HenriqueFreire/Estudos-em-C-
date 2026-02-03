@@ -1,21 +1,21 @@
-#include <vector> 
-#include <algorithm> 
+#include <algorithm>
+#include <vector>
 
 class Solution {
 public:
-  int removeElement(std::vector<int>& nums, int val) {
-    if(nums.empty()){
+  int removeElement(std::vector<int> &nums, int val) {
+    if (nums.empty()) {
       return 0;
     }
 
     int left = 0;
     int right = nums.size() - 1;
-    
-    while (left <= right){
-      if(nums[left] == val){
-        std::swap(nums[left] , nums[right]);
+
+    while (left <= right) {
+      if (nums[left] == val) {
+        std::swap(nums[left], nums[right]);
         --right;
-      }else{        
+      } else {
         ++left;
       }
     }

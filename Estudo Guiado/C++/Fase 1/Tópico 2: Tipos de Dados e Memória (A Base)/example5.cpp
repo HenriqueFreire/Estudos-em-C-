@@ -12,7 +12,8 @@ int main() {
   std::cout << "Temperatura minima: " << temperaturaMinima << " (short)\n";
   std::cout << "Numero de itens: " << numeroDeItens << " (unsigned int)\n";
   std::cout << "Tamanho de short: " << sizeof(short) << " bytes\n";
-  std::cout << "Tamanho de unsigned int: " << sizeof(unsigned int) << " bytes\n";
+  std::cout << "Tamanho de unsigned int: " << sizeof(unsigned int)
+            << " bytes\n";
 
   return 0;
 }

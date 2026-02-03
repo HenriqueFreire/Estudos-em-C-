@@ -36,8 +36,8 @@ int main() {
   O que observar:
   1. `inicializacao`: Executada apenas uma vez no início do loop.
      (Ex: `int i = 0;`)
-  2. `condicao`: Avaliada antes de cada iteração. Se for verdadeira, o loop continua.
-     Se for falsa, o loop termina. (Ex: `i < 5;`)
+  2. `condicao`: Avaliada antes de cada iteração. Se for verdadeira, o loop
+  continua. Se for falsa, o loop termina. (Ex: `i < 5;`)
   3. `incremento/decremento`: Executado após cada iteração do corpo do loop.
      (Ex: `++i;` ou `k += 2;`)
 

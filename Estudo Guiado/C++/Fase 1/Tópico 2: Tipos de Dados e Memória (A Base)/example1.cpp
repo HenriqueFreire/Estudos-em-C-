@@ -6,7 +6,8 @@ int main() {
 
   // 'long long' é usado para números inteiros que podem ser muito grandes.
   // A população da Terra, por exemplo, não caberia em um 'int' padrão.
-  long long populacaoDaTerra = 8000000000LL;  // O sufixo LL indica que é um long long
+  long long populacaoDaTerra =
+      8000000000LL; // O sufixo LL indica que é um long long
 
   std::cout << "Gols na partida: " << numeroDeGols << '\n';
   std::cout << "Populacao da Terra: " << populacaoDaTerra << '\n';

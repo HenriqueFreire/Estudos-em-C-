@@ -1,6 +1,6 @@
 #include <iostream>
 
-int main(int argc, char* argv[]) {
+int main(int argc, char *argv[]) {
   // A função main pode retornar valores diferentes de 0 para sinalizar erros.
   // Por convenção, 0 é sucesso. 1 (ou qualquer outro valor diferente de zero) é
   // erro.
@@ -8,11 +8,11 @@ int main(int argc, char* argv[]) {
   // Este é um exemplo: se o programa não receber argumentos, ele "falha".
   if (argc < 2) {
     std::cout << "Erro: Argumentos insuficientes.\n";
-    return 1;  // Sinaliza um erro para o sistema operacional
+    return 1; // Sinaliza um erro para o sistema operacional
   }
 
   std::cout << "Sucesso: O programa recebeu argumentos.\n";
-  return 0;  // Sinaliza sucesso
+  return 0; // Sinaliza sucesso
 }
 
 /*

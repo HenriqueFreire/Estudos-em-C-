@@ -3,22 +3,30 @@
 
   ## Enunciado
 
-  Você receberá uma lista de N números inteiros positivos. Após a lista, você receberá Q consultas. Cada consulta consiste em dois índices, A e B. Para cada
-consulta, sua tarefa é calcular a soma de todos os números na lista do índice A até o índice B (inclusive).
+  Você receberá uma lista de N números inteiros positivos. Após a lista, você
+receberá Q consultas. Cada consulta consiste em dois índices, A e B. Para cada
+consulta, sua tarefa é calcular a soma de todos os números na lista do índice A
+até o índice B (inclusive).
 
-  Como N e Q podem ser muito grandes, uma solução que simplesmente itera pela lista para cada consulta será lenta demais. Você precisa encontrar uma maneira
+  Como N e Q podem ser muito grandes, uma solução que simplesmente itera pela
+lista para cada consulta será lenta demais. Você precisa encontrar uma maneira
 mais eficiente!
 
   ## Input
 
-  - A primeira linha contém um inteiro N (1 <= N <= 200.000), o número de elementos na lista.
-  - A segunda linha contém N inteiros positivos separados por espaço (cada um entre 1 e 1.000).
-  - A terceira linha contém um inteiro Q (1 <= Q <= 200.000), o número de consultas.
-  - As próximas Q linhas contêm, cada uma, dois inteiros A e B separados por espaço (0 <= A <= B < N), representando os índices da consulta.
+  - A primeira linha contém um inteiro N (1 <= N <= 200.000), o número de
+elementos na lista.
+  - A segunda linha contém N inteiros positivos separados por espaço (cada um
+entre 1 e 1.000).
+  - A terceira linha contém um inteiro Q (1 <= Q <= 200.000), o número de
+consultas.
+  - As próximas Q linhas contêm, cada uma, dois inteiros A e B separados por
+espaço (0 <= A <= B < N), representando os índices da consulta.
 
   ## Output
 
-  - Para cada consulta, imprima a soma dos elementos no intervalo [A, B] em uma nova linha.
+  - Para cada consulta, imprima a soma dos elementos no intervalo [A, B] em uma
+nova linha.
 
   ## Exemplo de Input
 
@@ -37,17 +45,20 @@ mais eficiente!
 
   ## Dica de Performance
 
-  - A soma dos elementos em um intervalo pode exceder a capacidade de um inteiro de 32 bits. Use um tipo de dado maior, como 'long long' em C++, para armazenar
+  - A soma dos elementos em um intervalo pode exceder a capacidade de um inteiro
+de 32 bits. Use um tipo de dado maior, como 'long long' em C++, para armazenar
 as somas.
-  - Pense em como você pode pré-calcular alguns valores para que cada consulta possa ser respondida em tempo constante (O(1)).
+  - Pense em como você pode pré-calcular alguns valores para que cada consulta
+possa ser respondida em tempo constante (O(1)).
 */
 
 #include <iostream>
-#include <vector>
 #include <numeric>
+#include <vector>
 
 int main() {
-  // Para otimizar a leitura de dados em C++ (importante em programação competitiva)
+  // Para otimizar a leitura de dados em C++ (importante em programação
+  // competitiva)
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(NULL);
 
@@ -56,10 +67,11 @@ int main() {
   std::cin >> n;
 
   // 2. Criação do vetor de soma de prefixos (prefix sum array)
-  // Usamos 'long long' para garantir que a soma não exceda a capacidade do tipo.
-  // O vetor tem tamanho n + 1 para simplificar a lógica de cálculo.
+  // Usamos 'long long' para garantir que a soma não exceda a capacidade do
+  // tipo. O vetor tem tamanho n + 1 para simplificar a lógica de cálculo.
   // prefix_sum[0] será 0.
-  // prefix_sum[i] armazenará a soma de todos os elementos de 0 a i-1 do vetor original.
+  // prefix_sum[i] armazenará a soma de todos os elementos de 0 a i-1 do vetor
+  // original.
   std::vector<long long> prefix_sum(n + 1, 0);
 
   // 3. Leitura dos números e construção do vetor de soma de prefixos

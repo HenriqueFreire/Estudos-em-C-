@@ -3,9 +3,7 @@
 // Esta é a definição de uma função simples.
 // 'void' significa que a função não retorna nenhum valor.
 // Os parênteses vazios indicam que ela não recebe nenhum parâmetro.
-void saudacao() {
-  std::cout << "Ola do interior da funcao saudacao!\n";
-}
+void saudacao() { std::cout << "Ola do interior da funcao saudacao!\n"; }
 
 int main() {
   std::cout << "Iniciando o programa.\n";

@@ -1,9 +1,10 @@
-#include <iomanip>  // Necessário para std::setprecision
+#include <iomanip> // Necessário para std::setprecision
 #include <iostream>
 
 int main() {
   // 'float' é um número de ponto flutuante de precisão simples.
-  float precoGasolina = 5.799f;  // O sufixo 'f' é recomendado para literais float
+  float precoGasolina =
+      5.799f; // O sufixo 'f' é recomendado para literais float
 
   // 'double' é um número de ponto flutuante de precisão dupla. É o padrão para
   // decimais.

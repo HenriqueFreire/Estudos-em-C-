@@ -17,7 +17,8 @@ int main() {
       break; // Sai do loop 'for'
     }
     contador++;
-    std::cout << "Voce digitou: '" << entrada << "'. Iteracao: " << contador << '\n';
+    std::cout << "Voce digitou: '" << entrada << "'. Iteracao: " << contador
+              << '\n';
   }
 
   std::cout << "\nDemonstrando outro loop infinito controlado (com 'while'):\n";
@@ -32,7 +33,8 @@ int main() {
       break; // Sai do loop 'while'
     }
     contador++;
-    std::cout << "Voce digitou: '" << entrada << "'. Iteracao: " << contador << '\n';
+    std::cout << "Voce digitou: '" << entrada << "'. Iteracao: " << contador
+              << '\n';
   }
 
   std::cout << "Ambos os loops infinitos foram terminados com sucesso.\n";
@@ -59,8 +61,8 @@ int main() {
     que um loop com condição de término. A performance depende do trabalho
     feito dentro do loop.
   - A principal preocupação é garantir que o loop não consuma 100% da CPU
-    se não houver trabalho útil a ser feito (por exemplo, usando `std::this_thread::sleep_for`
-    ou esperando por eventos).
+    se não houver trabalho útil a ser feito (por exemplo, usando
+  `std::this_thread::sleep_for` ou esperando por eventos).
   - Em sistemas de baixa latência, loops infinitos são comuns em "event loops"
     ou "game loops", onde o programa está sempre ativo, esperando por entradas
     ou eventos para processar. A eficiência do trabalho dentro do loop e a

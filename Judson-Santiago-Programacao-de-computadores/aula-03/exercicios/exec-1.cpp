@@ -2,8 +2,8 @@
 
 using namespace std;
 
-int main(){
-  float comprimento;  
+int main() {
+  float comprimento;
   float largura;
   float altura;
 

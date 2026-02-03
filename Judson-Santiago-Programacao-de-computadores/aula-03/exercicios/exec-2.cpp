@@ -2,10 +2,10 @@
 
 using namespace std;
 
-int main(){
+int main() {
 
   cout << "Que horas são?";
-  
+
   int horas, mins;
   char pontos;
 

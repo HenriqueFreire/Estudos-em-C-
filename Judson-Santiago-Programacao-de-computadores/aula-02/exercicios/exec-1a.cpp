@@ -2,12 +2,11 @@
 
 using namespace std;
 
-int main(){
-  
-  cout << "Bem vindo" << endl; 
-  cout << "ao mundo" << endl; 
+int main() {
+
+  cout << "Bem vindo" << endl;
+  cout << "ao mundo" << endl;
   cout << "do C++" << endl;
 
   return 0;
-
 }

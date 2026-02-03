@@ -1,25 +1,28 @@
 #include <iostream>
-#include <string>
 #include <map>
+#include <string>
 
 int main() {
   // Exemplo de 'switch' com inicialização (C++17)
   // A variável 'codigoErro' é inicializada e seu escopo é limitado ao 'switch'.
-  // Isso é útil para variáveis que são calculadas apenas para a decisão do switch.
-  if (int codigoErro = 200; codigoErro == 200) { // Exemplo de como 'codigoErro' poderia ser obtido
+  // Isso é útil para variáveis que são calculadas apenas para a decisão do
+  // switch.
+  if (int codigoErro = 200;
+      codigoErro == 200) { // Exemplo de como 'codigoErro' poderia ser obtido
     switch (codigoErro) {
-      case 200:
-        std::cout << "Status: OK (200)\n";
-        break;
-      case 404:
-        std::cout << "Status: Nao Encontrado (404)\n";
-        break;
-      case 500:
-        std::cout << "Status: Erro Interno do Servidor (500)\n";
-        break;
-      default:
-        std::cout << "Status: Codigo de erro desconhecido (" << codigoErro << ")\n";
-        break;
+    case 200:
+      std::cout << "Status: OK (200)\n";
+      break;
+    case 404:
+      std::cout << "Status: Nao Encontrado (404)\n";
+      break;
+    case 500:
+      std::cout << "Status: Erro Interno do Servidor (500)\n";
+      break;
+    default:
+      std::cout << "Status: Codigo de erro desconhecido (" << codigoErro
+                << ")\n";
+      break;
     }
   } else {
     std::cout << "Nao foi possivel determinar o codigo de erro.\n";
@@ -31,29 +34,28 @@ int main() {
   std::map<std::string, int> inventario = {{"maca", 10}, {"banana", 5}};
   if (auto it = inventario.find("maca"); it != inventario.end()) {
     switch (it->second) { // 'it->second' é a quantidade de maçãs
-      case 0:
-        std::cout << "Maca: Fora de estoque.\n";
-        break;
-      case 1:
-      case 2:
-      case 3:
-        std::cout << "Maca: Poucas unidades restantes (" << it->second << ").\n";
-        break;
-      default:
-        std::cout << "Maca: Em estoque (" << it->second << ").\n";
-        break;
+    case 0:
+      std::cout << "Maca: Fora de estoque.\n";
+      break;
+    case 1:
+    case 2:
+    case 3:
+      std::cout << "Maca: Poucas unidades restantes (" << it->second << ").\n";
+      break;
+    default:
+      std::cout << "Maca: Em estoque (" << it->second << ").\n";
+      break;
     }
   } else {
     std::cout << "Maca: Item nao encontrado no inventario.\n";
   }
 
-
   return 0;
 }
 
 /*
-  Este exemplo demonstra a sintaxe 'switch com inicialização', uma funcionalidade
-  adicionada no C++17, similar ao 'if com inicialização'.
+  Este exemplo demonstra a sintaxe 'switch com inicialização', uma
+  funcionalidade adicionada no C++17, similar ao 'if com inicialização'.
 
   O que observar:
   1. **Sintaxe:** `switch (inicializacao; expressao)`

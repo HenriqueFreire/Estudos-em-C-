@@ -14,18 +14,18 @@ int main() {
     std::cin >> escolha;
 
     switch (escolha) {
-      case 1:
-        std::cout << "Voce escolheu a Opcao A.\n\n";
-        break;
-      case 2:
-        std::cout << "Voce escolheu a Opcao B.\n\n";
-        break;
-      case 3:
-        std::cout << "Saindo do programa.\n\n";
-        break;
-      default:
-        std::cout << "Opcao invalida. Tente novamente.\n\n";
-        break;
+    case 1:
+      std::cout << "Voce escolheu a Opcao A.\n\n";
+      break;
+    case 2:
+      std::cout << "Voce escolheu a Opcao B.\n\n";
+      break;
+    case 3:
+      std::cout << "Saindo do programa.\n\n";
+      break;
+    default:
+      std::cout << "Opcao invalida. Tente novamente.\n\n";
+      break;
     }
   } while (escolha != 3); // O loop continua ENQUANTO a escolha não for 3
 
@@ -36,10 +36,11 @@ int main() {
   Este exemplo demonstra o loop `do-while`.
 
   O que observar:
-  - A principal característica do `do-while` é que o bloco de código dentro do `do { ... }`
-    é executado **pelo menos uma vez**, independentemente da condição.
-  - A condição `while (condicao);` é avaliada SOMENTE DEPOIS da primeira execução
-    do bloco.
+  - A principal característica do `do-while` é que o bloco de código dentro do
+  `do { ... }` é executado **pelo menos uma vez**, independentemente da
+  condição.
+  - A condição `while (condicao);` é avaliada SOMENTE DEPOIS da primeira
+  execução do bloco.
   - É ideal para menus interativos ou quando você precisa realizar uma ação
     inicial antes de decidir se continua ou não.
 

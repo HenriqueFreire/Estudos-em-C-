@@ -10,11 +10,13 @@ void minhaFuncao() {
 int main() {
   // 'variavelPrincipal' é criada na Stack quando 'main' é chamada.
   int variavelPrincipal = 10;
-  std::cout << "Antes da funcao, variavelPrincipal = " << variavelPrincipal << '\n';
+  std::cout << "Antes da funcao, variavelPrincipal = " << variavelPrincipal
+            << '\n';
 
   minhaFuncao();
 
-  std::cout << "Depois da funcao, variavelPrincipal = " << variavelPrincipal  << '\n';
+  std::cout << "Depois da funcao, variavelPrincipal = " << variavelPrincipal
+            << '\n';
   // Tentar acessar 'variavelLocal' aqui causaria um erro de compilação,
   // pois ela não existe mais.
 

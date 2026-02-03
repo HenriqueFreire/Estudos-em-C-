@@ -1,11 +1,10 @@
 #include <iostream>
 
-int main(){
+int main() {
   int num;
   std::cin >> num;
 
-  switch (num)
-  {
+  switch (num) {
   case 1:
     std::cout << "one\n";
     break;
@@ -33,11 +32,10 @@ int main(){
   case 9:
     std::cout << "nine\n";
     break;
-  default: 
+  default:
     std::cout << "Greater than 9\n";
     break;
   }
-  
+
   return 0;
 }
-

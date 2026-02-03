@@ -20,20 +20,18 @@ int somar(int a, int b, int c) {
 }
 
 // Função 'imprimir' para um inteiro
-void imprimir(int valor) {
-  std::cout << "Imprimindo int: " << valor << '\n';
-}
+void imprimir(int valor) { std::cout << "Imprimindo int: " << valor << '\n'; }
 
 // Sobrecarga da função 'imprimir' para uma string
-void imprimir(const std::string& texto) {
+void imprimir(const std::string &texto) {
   std::cout << "Imprimindo string: " << texto << '\n';
 }
-
 
 int main() {
   std::cout << "Demonstrando Sobrecarga de Funcoes (Function Overloading).\n\n";
 
-  // O compilador escolhe a versão correta de 'somar' com base nos tipos dos argumentos
+  // O compilador escolhe a versão correta de 'somar' com base nos tipos dos
+  // argumentos
   std::cout << "Soma de inteiros: " << somar(5, 10) << '\n';
   std::cout << "Soma de doubles: " << somar(3.5, 2.1) << '\n';
   std::cout << "Soma de tres inteiros: " << somar(1, 2, 3) << '\n';
@@ -65,10 +63,10 @@ int main() {
     de entradas. Isso torna o código mais legível e consistente.
 
   Performance (Baixa Latência):
-  - A sobrecarga de funções é uma funcionalidade resolvida em **tempo de compilação**.
-    Isso significa que não há overhead de performance em tempo de execução
-    associado à escolha da função correta. O compilador já sabe qual função
-    chamar antes mesmo do programa ser executado.
+  - A sobrecarga de funções é uma funcionalidade resolvida em **tempo de
+  compilação**. Isso significa que não há overhead de performance em tempo de
+  execução associado à escolha da função correta. O compilador já sabe qual
+  função chamar antes mesmo do programa ser executado.
   - A performance de cada função sobrecarregada individualmente segue as
     mesmas regras de qualquer outra função (custo de chamada, passagem de
     parâmetros, etc.).

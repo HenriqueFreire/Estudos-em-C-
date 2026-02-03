@@ -1,6 +1,6 @@
+#include <array> // Para std::array (array de tamanho fixo da STL)
 #include <iostream>
 #include <vector> // Para comparação com std::vector
-#include <array>  // Para std::array (array de tamanho fixo da STL)
 
 int main() {
   // 1. Array C-style (Stack-allocated)
@@ -13,14 +13,16 @@ int main() {
     std::cout << arrayC_stack[i] << " ";
   }
   std::cout << '\n';
-  std::cout << "Tamanho em bytes do array C-style (Stack): " << sizeof(arrayC_stack) << '\n';
-  std::cout << "Numero de elementos (Stack): " << sizeof(arrayC_stack) / sizeof(arrayC_stack[0]) << '\n';
+  std::cout << "Tamanho em bytes do array C-style (Stack): "
+            << sizeof(arrayC_stack) << '\n';
+  std::cout << "Numero de elementos (Stack): "
+            << sizeof(arrayC_stack) / sizeof(arrayC_stack[0]) << '\n';
 
   // 2. Array C-style (Heap-allocated) - usando new/delete
   // Tamanho pode ser dinâmico, alocado no Heap.
   // O programador é responsável por gerenciar a memória (delete[]).
   int tamanho = 3;
-  int* arrayC_heap = new int[tamanho]; // Aloca 3 inteiros no Heap
+  int *arrayC_heap = new int[tamanho]; // Aloca 3 inteiros no Heap
 
   arrayC_heap[0] = 100;
   arrayC_heap[1] = 200;
@@ -47,7 +49,8 @@ int main() {
   }
   std::cout << '\n';
   std::cout << "Tamanho do std::array: " << arraySTL_stack.size() << '\n';
-  std::cout << "Tamanho em bytes do std::array: " << sizeof(arraySTL_stack) << '\n';
+  std::cout << "Tamanho em bytes do std::array: " << sizeof(arraySTL_stack)
+            << '\n';
 
   // 4. Comparação com std::vector (Heap-allocated, tamanho dinâmico)
   std::vector<int> vetorSTL_heap = {1, 2, 3};
@@ -57,7 +60,8 @@ int main() {
   }
   std::cout << '\n';
   std::cout << "Tamanho do std::vector: " << vetorSTL_heap.size() << '\n';
-  std::cout << "Capacidade do std::vector: " << vetorSTL_heap.capacity() << '\n';
+  std::cout << "Capacidade do std::vector: " << vetorSTL_heap.capacity()
+            << '\n';
   // Note que sizeof(vetorSTL_heap) retornaria o tamanho do objeto vector em si,
   // não o tamanho dos dados que ele contém no Heap.
 
@@ -67,54 +71,58 @@ int main() {
 /*
   Explicação: Arrays C-style e suas Diferenças
 
-  Este exemplo explora os arrays C-style e os compara com `std::vector` e `std::array`.
+  Este exemplo explora os arrays C-style e os compara com `std::vector` e
+  `std::array`.
 
   1.  **Arrays C-style (int[] ou char[]):**
-      -   **Alocação:** Podem ser alocados na Stack (tamanho fixo em tempo de compilação)
-          ou no Heap (tamanho dinâmico em tempo de execução, usando `new[]` e `delete[]`).
-      -   **Gerenciamento de Memória:** O programador é totalmente responsável pela
-          liberação da memória alocada no Heap. Esquecer `delete[]` causa memory leaks.
-      -   **Segurança:** Não há verificação de limites. Acessar um índice fora dos
-          limites (`arrayC_stack[10]`) resulta em Comportamento Indefinido (Undefined Behavior),
-          que pode levar a crashes ou bugs difíceis de depurar.
-      -   **Passagem para Funções:** Quando passados para funções, "decaem" para um ponteiro
-          para o primeiro elemento, perdendo a informação de seu tamanho.
+      -   **Alocação:** Podem ser alocados na Stack (tamanho fixo em tempo de
+  compilação) ou no Heap (tamanho dinâmico em tempo de execução, usando `new[]`
+  e `delete[]`).
+      -   **Gerenciamento de Memória:** O programador é totalmente responsável
+  pela liberação da memória alocada no Heap. Esquecer `delete[]` causa memory
+  leaks.
+      -   **Segurança:** Não há verificação de limites. Acessar um índice fora
+  dos limites (`arrayC_stack[10]`) resulta em Comportamento Indefinido
+  (Undefined Behavior), que pode levar a crashes ou bugs difíceis de depurar.
+      -   **Passagem para Funções:** Quando passados para funções, "decaem" para
+  um ponteiro para o primeiro elemento, perdendo a informação de seu tamanho.
 
   2.  **`std::vector` (Heap-allocated, tamanho dinâmico):**
       -   **Alocação:** Sempre aloca seus elementos no Heap.
-      -   **Gerenciamento de Memória:** Gerencia automaticamente a memória (RAII - Resource
-          Acquisition Is Initialization). A memória é liberada automaticamente quando o
-          `std::vector` sai do escopo.
-      -   **Segurança:** Oferece `at()` para acesso com verificação de limites (lança exceção)
-          e `[]` para acesso sem verificação (mais rápido, mas inseguro se o índice for inválido).
+      -   **Gerenciamento de Memória:** Gerencia automaticamente a memória (RAII
+  - Resource Acquisition Is Initialization). A memória é liberada
+  automaticamente quando o `std::vector` sai do escopo.
+      -   **Segurança:** Oferece `at()` para acesso com verificação de limites
+  (lança exceção) e `[]` para acesso sem verificação (mais rápido, mas inseguro
+  se o índice for inválido).
       -   **Tamanho:** Pode mudar dinamicamente em tempo de execução.
 
   3.  **`std::array` (Stack-allocated, tamanho fixo) - C++11:**
-      -   **Alocação:** Sempre aloca seus elementos na Stack (se declarado localmente).
-          O tamanho é fixo e deve ser conhecido em tempo de compilação.
-      -   **Gerenciamento de Memória:** Não há gerenciamento dinâmico, pois a memória
-          é gerenciada pela Stack.
+      -   **Alocação:** Sempre aloca seus elementos na Stack (se declarado
+  localmente). O tamanho é fixo e deve ser conhecido em tempo de compilação.
+      -   **Gerenciamento de Memória:** Não há gerenciamento dinâmico, pois a
+  memória é gerenciada pela Stack.
       -   **Segurança:** Oferece `at()` para acesso com verificação de limites.
       -   **Tamanho:** Fixo em tempo de compilação.
-      -   **Benefício:** Combina a performance e localidade de cache de arrays C-style
-          na Stack com a interface segura e rica em recursos da STL (como `size()`,
-          `begin()`, `end()`, range-based for loops).
+      -   **Benefício:** Combina a performance e localidade de cache de arrays
+  C-style na Stack com a interface segura e rica em recursos da STL (como
+  `size()`, `begin()`, `end()`, range-based for loops).
 
   **Implicações para HFT:**
-  -   **Preferência por `std::vector` e `std::array`:** Em C++ moderno e especialmente
-      em HFT, `std::vector` e `std::array` são quase sempre preferidos em relação
-      aos arrays C-style. Eles oferecem segurança, gerenciamento automático de memória
-      e uma interface mais rica, sem sacrificar a localidade de cache (pois ambos
-      armazenam elementos contiguamente).
-  -   **Arrays C-style (Heap) a Evitar:** O uso de `new[]` e `delete[]` para arrays
-      C-style no Heap é geralmente desaconselhado em favor de `std::vector` ou
-      ponteiros inteligentes (`std::unique_ptr<int[]>`) para evitar erros de
+  -   **Preferência por `std::vector` e `std::array`:** Em C++ moderno e
+  especialmente em HFT, `std::vector` e `std::array` são quase sempre preferidos
+  em relação aos arrays C-style. Eles oferecem segurança, gerenciamento
+  automático de memória e uma interface mais rica, sem sacrificar a localidade
+  de cache (pois ambos armazenam elementos contiguamente).
+  -   **Arrays C-style (Heap) a Evitar:** O uso de `new[]` e `delete[]` para
+  arrays C-style no Heap é geralmente desaconselhado em favor de `std::vector`
+  ou ponteiros inteligentes (`std::unique_ptr<int[]>`) para evitar erros de
       gerenciamento de memória.
-  -   **`std::array` para Tamanho Fixo:** Se você sabe o tamanho exato da coleção
-      em tempo de compilação e ela não precisa mudar, `std::array` é uma excelente
-      escolha, pois evita alocações no Heap e oferece a segurança da STL.
-  -   **Localidade de Cache:** Todos os três tipos (arrays C-style, `std::vector`,
-      `std::array`) se beneficiam da localidade de cache devido ao armazenamento
-      contíguo de seus elementos. A escolha entre eles depende mais do gerenciamento
-      de memória, segurança e flexibilidade de tamanho.
+  -   **`std::array` para Tamanho Fixo:** Se você sabe o tamanho exato da
+  coleção em tempo de compilação e ela não precisa mudar, `std::array` é uma
+  excelente escolha, pois evita alocações no Heap e oferece a segurança da STL.
+  -   **Localidade de Cache:** Todos os três tipos (arrays C-style,
+  `std::vector`, `std::array`) se beneficiam da localidade de cache devido ao
+  armazenamento contíguo de seus elementos. A escolha entre eles depende mais do
+  gerenciamento de memória, segurança e flexibilidade de tamanho.
 */

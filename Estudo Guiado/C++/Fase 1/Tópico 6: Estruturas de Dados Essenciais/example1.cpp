@@ -16,7 +16,8 @@ int main() {
 
   std::cout << "Saudacao: " << saudacao << '\n';
   std::cout << "Tamanho da string: " << saudacao.length() << '\n';
-  std::cout << "Capacidade da string: " << saudacao.capacity() << '\n'; // Memória alocada
+  std::cout << "Capacidade da string: " << saudacao.capacity()
+            << '\n'; // Memória alocada
 
   // 3. Acesso a caracteres
   // std::string se comporta como um array de caracteres.
@@ -38,9 +39,9 @@ int main() {
 /*
   Explicação: std::string e Alocação no Heap
 
-  std::string é a classe padrão do C++ para manipulação de sequências de caracteres.
-  Ao contrário dos arrays de caracteres C-style (char*), std::string gerencia
-  automaticamente sua própria memória.
+  std::string é a classe padrão do C++ para manipulação de sequências de
+  caracteres. Ao contrário dos arrays de caracteres C-style (char*), std::string
+  gerencia automaticamente sua própria memória.
 
   1.  **Alocação no Heap:** Para strings de tamanho variável, std::string
       geralmente aloca memória dinamicamente no Heap. Isso permite que a string

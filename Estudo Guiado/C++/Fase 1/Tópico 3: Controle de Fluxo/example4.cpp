@@ -2,8 +2,7 @@
 #include <type_traits> // Para std::is_integral, std::is_floating_point
 
 // Um template de função que demonstra if constexpr
-template <typename T>
-void processarValor(T valor) {
+template <typename T> void processarValor(T valor) {
   // if constexpr é avaliado em tempo de compilação
   if constexpr (std::is_integral_v<T>) {
     // Este bloco é compilado APENAS se T for um tipo integral
@@ -49,7 +48,8 @@ int main() {
   - **Zero overhead de branch prediction:** Não há branches para o processador
     prever ou errar.
   - **Código menor e mais rápido:** Apenas o código relevante é incluído no
-    binário final, potencialmente melhorando a localidade de cache de instruções.
+    binário final, potencialmente melhorando a localidade de cache de
+  instruções.
   - **Flexibilidade:** Permite escrever código genérico que se comporta de
     maneiras fundamentalmente diferentes para tipos distintos, sem custo em
     tempo de execução.

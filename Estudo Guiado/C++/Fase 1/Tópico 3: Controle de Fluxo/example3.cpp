@@ -10,22 +10,22 @@ int main() {
 
   // A instrução switch avalia a variável 'opcao'
   switch (opcao) {
-    case 1:
-      // Executado se 'opcao' for 1
-      std::cout << "Voce escolheu a opcao 1.\n";
-      break; // Importante: sai do bloco switch
-    case 2:
-      // Executado se 'opcao' for 2
-      std::cout << "Voce escolheu a opcao 2.\n";
-      break; // Importante: sai do bloco switch
-    case 3:
-      // Executado se 'opcao' for 3
-      std::cout << "Voce escolheu a opcao 3.\n";
-      break; // Importante: sai do bloco switch
-    default:
-      // Executado se 'opcao' nao corresponder a nenhum dos casos acima
-      std::cout << "Opcao invalida.\n";
-      break; // Boa pratica: terminar com break, mesmo no default
+  case 1:
+    // Executado se 'opcao' for 1
+    std::cout << "Voce escolheu a opcao 1.\n";
+    break; // Importante: sai do bloco switch
+  case 2:
+    // Executado se 'opcao' for 2
+    std::cout << "Voce escolheu a opcao 2.\n";
+    break; // Importante: sai do bloco switch
+  case 3:
+    // Executado se 'opcao' for 3
+    std::cout << "Voce escolheu a opcao 3.\n";
+    break; // Importante: sai do bloco switch
+  default:
+    // Executado se 'opcao' nao corresponder a nenhum dos casos acima
+    std::cout << "Opcao invalida.\n";
+    break; // Boa pratica: terminar com break, mesmo no default
   }
 
   return 0;

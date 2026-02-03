@@ -4,7 +4,7 @@ int main() {
   // 'ponteiroParaInt' é uma variável local (na Stack), mas ela aponta
   // para um endereço de memória no Heap.
   // 'new int' aloca memória para um inteiro no Heap e retorna seu endereço.
-  int* ponteiroParaInt = new int;
+  int *ponteiroParaInt = new int;
 
   // Usamos o operador '*' para acessar o valor no endereço apontado.
   *ponteiroParaInt = 50;

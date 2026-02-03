@@ -10,7 +10,7 @@ int main() {
   std::cout << "Entre " << a << " e " << b << ", o maior eh: " << maior << '\n';
 
   // O mesmo princípio, mas para atribuir um ponteiro a uma string literal
-  const char* status = (maior > 15) ? "Maior que 15" : "Nao eh maior que 15";
+  const char *status = (maior > 15) ? "Maior que 15" : "Nao eh maior que 15";
   std::cout << "Status: " << status << '\n';
 
   return 0;

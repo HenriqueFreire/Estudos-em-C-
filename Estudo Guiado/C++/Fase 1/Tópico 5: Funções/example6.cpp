@@ -3,9 +3,9 @@
 
 // Função que imprime uma mensagem com um prefixo e um sufixo.
 // O prefixo e o sufixo têm valores padrão.
-void imprimirComBordas(const std::string& mensagem,
-                       const std::string& prefixo = "--- ",
-                       const std::string& sufixo = " ---") {
+void imprimirComBordas(const std::string &mensagem,
+                       const std::string &prefixo = "--- ",
+                       const std::string &sufixo = " ---") {
   std::cout << prefixo << mensagem << sufixo << '\n';
 }
 
@@ -44,7 +44,8 @@ int main() {
 }
 
 /*
-  Este exemplo demonstra o uso de argumentos padrão (default arguments) em funções.
+  Este exemplo demonstra o uso de argumentos padrão (default arguments) em
+  funções.
 
   O que observar:
   - **Valores Padrão:** Você pode atribuir um valor padrão a um parâmetro na
@@ -61,9 +62,9 @@ int main() {
   - Argumentos padrão são resolvidos em **tempo de compilação**. O compilador
     simplesmente "preenche" os argumentos que faltam com seus valores padrão
     antes de gerar o código.
-  - Isso significa que não há nenhum overhead de performance em tempo de execução
-    associado ao uso de argumentos padrão. A função é chamada como se todos
-    os argumentos tivessem sido explicitamente fornecidos.
+  - Isso significa que não há nenhum overhead de performance em tempo de
+  execução associado ao uso de argumentos padrão. A função é chamada como se
+  todos os argumentos tivessem sido explicitamente fornecidos.
   - A performance da função em si segue as mesmas regras de qualquer outra
     função (custo de chamada, passagem de parâmetros, etc.).
 */

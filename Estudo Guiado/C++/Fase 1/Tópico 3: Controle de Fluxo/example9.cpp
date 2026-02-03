@@ -1,8 +1,8 @@
-#include <iostream>
 #include <chrono>
+#include <iostream>
 
 // Função que usa um if-else tradicional (com branch)
-void com_branch(bool condicao, long& contador_a, long& contador_b) {
+void com_branch(bool condicao, long &contador_a, long &contador_b) {
   if (condicao) {
     contador_a++;
   } else {
@@ -11,7 +11,7 @@ void com_branch(bool condicao, long& contador_a, long& contador_b) {
 }
 
 // Função que usa aritmética para evitar o branch
-void sem_branch(bool condicao, long& contador_a, long& contador_b) {
+void sem_branch(bool condicao, long &contador_a, long &contador_b) {
   // Em C++, 'true' é convertido para 1 e 'false' para 0.
   // Se condicao for true: contador_a += 1; contador_b += 0;
   // Se condicao for false: contador_a += 0; contador_b += 1;
@@ -28,13 +28,17 @@ int main() {
   // Demonstração simples
   com_branch(true, contador_a_branch, contador_b_branch);
   sem_branch(true, contador_a_sem_branch, contador_b_sem_branch);
-  std::cout << "Apos 1x true: com_branch(A=" << contador_a_branch << ", B=" << contador_b_branch << ")\n";
-  std::cout << "Apos 1x true: sem_branch(A=" << contador_a_sem_branch << ", B=" << contador_b_sem_branch << ")\n\n";
+  std::cout << "Apos 1x true: com_branch(A=" << contador_a_branch
+            << ", B=" << contador_b_branch << ")\n";
+  std::cout << "Apos 1x true: sem_branch(A=" << contador_a_sem_branch
+            << ", B=" << contador_b_sem_branch << ")\n\n";
 
   com_branch(false, contador_a_branch, contador_b_branch);
   sem_branch(false, contador_a_sem_branch, contador_b_sem_branch);
-  std::cout << "Apos 1x false: com_branch(A=" << contador_a_branch << ", B=" << contador_b_branch << ")\n";
-  std::cout << "Apos 1x false: sem_branch(A=" << contador_a_sem_branch << ", B=" << contador_b_sem_branch << ")\n";
+  std::cout << "Apos 1x false: com_branch(A=" << contador_a_branch
+            << ", B=" << contador_b_branch << ")\n";
+  std::cout << "Apos 1x false: sem_branch(A=" << contador_a_sem_branch
+            << ", B=" << contador_b_sem_branch << ")\n";
 
   return 0;
 }
@@ -53,8 +57,9 @@ int main() {
   Performance (Baixa Latência):
   O `if` introduz um "branch". Como vimos no `example1.cpp`, se o padrão da
   condição for imprevisível (ex: alternando aleatoriamente entre true/false),
-  o processador errará a previsão do branch (branch misprediction) com frequência,
-  causando uma penalidade de performance significativa (de 10 a 20 ciclos de CPU).
+  o processador errará a previsão do branch (branch misprediction) com
+  frequência, causando uma penalidade de performance significativa (de 10 a 20
+  ciclos de CPU).
 
   A versão `sem_branch` não possui saltos condicionais. Ela executa sempre as
   mesmas instruções aritméticas, tornando o fluxo de execução perfeitamente

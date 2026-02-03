@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 
-// Função que recebe um nome (string) como parâmetro e imprime uma saudação personalizada.
-// 'nome' é uma cópia do valor passado.
+// Função que recebe um nome (string) como parâmetro e imprime uma saudação
+// personalizada. 'nome' é uma cópia do valor passado.
 void saudarPessoa(std::string nome) {
   std::cout << "Ola, " << nome << "! Bem-vindo(a) ao programa.\n";
 }
@@ -48,9 +48,9 @@ int main() {
   - Para tipos de dados pequenos e simples (como `int`, `double`, `bool`),
     passar por valor (copiar) é geralmente muito eficiente e não causa overhead
     significativo.
-  - No entanto, para tipos de dados maiores e mais complexos (como `std::string`,
-    `std::vector`, ou objetos de classes grandes), a cópia pode ser uma operação
-    muito custosa em termos de tempo e memória.
+  - No entanto, para tipos de dados maiores e mais complexos (como
+  `std::string`, `std::vector`, ou objetos de classes grandes), a cópia pode ser
+  uma operação muito custosa em termos de tempo e memória.
   - Em código de baixa latência, é crucial estar ciente do custo da cópia.
     Veremos no próximo exemplo como evitar cópias desnecessárias usando
     passagem por referência.

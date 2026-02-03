@@ -5,15 +5,14 @@
 // Template de função para somar dois valores de qualquer tipo T.
 // O compilador irá gerar uma versão específica desta função para cada tipo
 // com o qual ela for chamada (ex: somar<int>, somar<double>).
-template <typename T>
-T somar(T a, T b) {
-  std::cout << "Chamando somar<" << typeid(T).name() << ">\n"; // typeid para mostrar o tipo
+template <typename T> T somar(T a, T b) {
+  std::cout << "Chamando somar<" << typeid(T).name()
+            << ">\n"; // typeid para mostrar o tipo
   return a + b;
 }
 
 // Outro template de função para comparar e imprimir o maior de dois valores.
-template <typename Tipo>
-void imprimirMaior(Tipo val1, Tipo val2) {
+template <typename Tipo> void imprimirMaior(Tipo val1, Tipo val2) {
   std::cout << "Entre " << val1 << " e " << val2 << ", o maior eh: ";
   if (val1 > val2) {
     std::cout << val1 << '\n';

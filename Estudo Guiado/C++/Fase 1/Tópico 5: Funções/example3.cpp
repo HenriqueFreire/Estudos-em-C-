@@ -3,14 +3,13 @@
 // Função que recebe dois números inteiros e retorna a soma deles.
 // O 'int' antes do nome da função indica que ela retornará um valor inteiro.
 int somarNumeros(int a, int b) {
-  // O comando 'return' envia o resultado da expressão de volta para quem chamou a função.
+  // O comando 'return' envia o resultado da expressão de volta para quem chamou
+  // a função.
   return a + b;
 }
 
 // Função que recebe um número e retorna o seu dobro.
-int dobrar(int valor) {
-  return valor * 2;
-}
+int dobrar(int valor) { return valor * 2; }
 
 int main() {
   std::cout << "Iniciando o programa de calculos com funcoes.\n";
@@ -20,7 +19,8 @@ int main() {
 
   // Chamando a função 'somarNumeros' e armazenando seu valor de retorno.
   int resultadoSoma = somarNumeros(num1, num2);
-  std::cout << "A soma de " << num1 << " e " << num2 << " eh: " << resultadoSoma << '\n';
+  std::cout << "A soma de " << num1 << " e " << num2 << " eh: " << resultadoSoma
+            << '\n';
 
   // Chamando a função 'dobrar' diretamente dentro de um std::cout.
   std::cout << "O dobro de 12 eh: " << dobrar(12) << '\n';

@@ -17,7 +17,8 @@ int main() {
   std::cout << "Exemplo com 'continue':\n";
   for (int j = 0; j < 10; ++j) {
     if (j % 2 != 0) { // Se 'j' for ímpar
-      std::cout << "Encontrei um numero impar (" << j << "), pulando com 'continue'.\n";
+      std::cout << "Encontrei um numero impar (" << j
+                << "), pulando com 'continue'.\n";
       continue; // Pula o restante do corpo do loop para esta iteração
     }
     std::cout << "j = " << j << " (numero par)\n";

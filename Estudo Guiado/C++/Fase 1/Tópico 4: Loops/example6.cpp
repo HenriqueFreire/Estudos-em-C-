@@ -31,7 +31,8 @@ int main() {
   int nuncaEntraNoWhile = 10;
   std::cout << "Loop 'do-while' com condicao falsa inicial:\n";
   do {
-    std::cout << "Este bloco executa pelo menos uma vez. Valor: " << nuncaEntraNoWhile << '\n';
+    std::cout << "Este bloco executa pelo menos uma vez. Valor: "
+              << nuncaEntraNoWhile << '\n';
     nuncaEntraNoWhile++;
   } while (nuncaEntraNoWhile < 5); // Condição é falsa (10 < 5 é falso)
 

@@ -23,8 +23,9 @@ int main() {
 }
 
 /*
-  Este código demonstra a estrutura de decisão mais fundamental em C++: o if-else.
-  Ele classifica um número fornecido pelo usuário como positivo, negativo ou zero.
+  Este código demonstra a estrutura de decisão mais fundamental em C++: o
+  if-else. Ele classifica um número fornecido pelo usuário como positivo,
+  negativo ou zero.
 
   O que observar:
   1. A condição dentro do `if (...)`.

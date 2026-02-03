@@ -11,10 +11,12 @@ int main() {
     if (temCarteira) {
       std::cout << "Possui carteira de motorista. Elegivel para dirigir.\n";
     } else {
-      std::cout << "Nao possui carteira de motorista. Nao elegivel para dirigir.\n";
+      std::cout
+          << "Nao possui carteira de motorista. Nao elegivel para dirigir.\n";
     }
   } else {
-    std::cout << "Idade insuficiente (menor que 18). Nao elegivel para dirigir.\n";
+    std::cout
+        << "Idade insuficiente (menor que 18). Nao elegivel para dirigir.\n";
   }
 
   std::cout << "\n";
@@ -28,7 +30,8 @@ int main() {
     if (pontuacao >= 70) {
       std::cout << "Aluno aprovado com pontuacao: " << pontuacao << ".\n";
     } else {
-      std::cout << "Aluno reprovado por pontuacao, apesar de ter feito a prova.\n";
+      std::cout
+          << "Aluno reprovado por pontuacao, apesar de ter feito a prova.\n";
     }
   } else {
     std::cout << "Aluno nao fez a prova. Reprovado.\n";

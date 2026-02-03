@@ -30,7 +30,8 @@ int main() {
 // Implementa o que a função faz.
 int somar(int a, int b) {
   // 'a' e 'b' são cópias dos valores passados.
-  // Modificações em 'a' ou 'b' aqui não afetam as variáveis originais (x, y) em main.
+  // Modificações em 'a' ou 'b' aqui não afetam as variáveis originais (x, y) em
+  // main.
   return a + b;
 }
 
@@ -54,9 +55,10 @@ int somar(int a, int b) {
 
   Performance (Baixa Latência):
   - **Overhead de Chamada:** Chamar uma função tem um pequeno overhead (push/pop
-    de registradores, salto de instrução). Para funções muito pequenas e simples,
-    o compilador pode aplicar "inlining", que substitui a chamada da função
-    pelo corpo da função diretamente no local da chamada, eliminando o overhead.
+    de registradores, salto de instrução). Para funções muito pequenas e
+  simples, o compilador pode aplicar "inlining", que substitui a chamada da
+  função pelo corpo da função diretamente no local da chamada, eliminando o
+  overhead.
   - **Passagem por Valor:** Para tipos pequenos (como `int`, `char`, `float`),
     passar por valor (copiar) é geralmente eficiente. Para tipos maiores ou
     complexos, a cópia pode ser custosa. Este é um ponto crítico que será

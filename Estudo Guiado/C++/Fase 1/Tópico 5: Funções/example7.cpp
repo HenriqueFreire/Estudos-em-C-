@@ -1,20 +1,15 @@
 #include <iostream>
 
 // Funções simples com a mesma assinatura (int (int, int))
-int adicionar(int a, int b) {
-  return a + b;
-}
+int adicionar(int a, int b) { return a + b; }
 
-int subtrair(int a, int b) {
-  return a - b;
-}
+int subtrair(int a, int b) { return a - b; }
 
-int multiplicar(int a, int b) {
-  return a * b;
-}
+int multiplicar(int a, int b) { return a * b; }
 
 // Função que recebe um ponteiro para função como parâmetro
-// Isso permite que a função 'executarOperacao' seja genérica na operação que realiza.
+// Isso permite que a função 'executarOperacao' seja genérica na operação que
+// realiza.
 void executarOperacao(int x, int y, int (*operacao)(int, int)) {
   int resultado = operacao(x, y);
   std::cout << "Resultado da operacao: " << resultado << '\n';
@@ -24,18 +19,22 @@ int main() {
   std::cout << "Demonstrando Ponteiros para Funcoes.\n\n";
 
   // 1. Declarando um ponteiro para função
-  // A sintaxe é: tipo_retorno (*nome_do_ponteiro)(tipo_param1, tipo_param2, ...);
+  // A sintaxe é: tipo_retorno (*nome_do_ponteiro)(tipo_param1, tipo_param2,
+  // ...);
   int (*ptrOperacao)(int, int);
 
   // 2. Atribuindo uma função ao ponteiro
-  ptrOperacao = adicionar; // O nome da função 'adicionar' já é um ponteiro para ela
+  ptrOperacao =
+      adicionar; // O nome da função 'adicionar' já é um ponteiro para ela
 
   // 3. Chamando a função através do ponteiro
-  std::cout << "Usando ponteiro para adicionar (10 + 5): " << ptrOperacao(10, 5) << '\n';
+  std::cout << "Usando ponteiro para adicionar (10 + 5): " << ptrOperacao(10, 5)
+            << '\n';
 
   // 4. Atribuindo outra função ao mesmo ponteiro
   ptrOperacao = subtrair;
-  std::cout << "Usando ponteiro para subtrair (10 - 5): " << ptrOperacao(10, 5) << '\n';
+  std::cout << "Usando ponteiro para subtrair (10 - 5): " << ptrOperacao(10, 5)
+            << '\n';
 
   // 5. Usando ponteiros para função como argumento para outra função (callback)
   std::cout << "\nExecutando operacoes via funcao auxiliar:\n";
@@ -75,7 +74,7 @@ int main() {
     e penalidades de performance.
   - **Trade-off:** Em HFT, ponteiros para funções são usados com cautela em
     caminhos críticos. O benefício da flexibilidade deve ser pesado contra o
-    pequeno custo de performance. Para cenários onde a flexibilidade é essencial,
-    `std::function` (C++11) e lambdas (C++11) são alternativas mais modernas
-    e seguras, embora possam ter um overhead ligeiramente maior.
+    pequeno custo de performance. Para cenários onde a flexibilidade é
+  essencial, `std::function` (C++11) e lambdas (C++11) são alternativas mais
+  modernas e seguras, embora possam ter um overhead ligeiramente maior.
 */

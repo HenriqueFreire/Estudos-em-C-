@@ -1,5 +1,5 @@
 #include <iostream>
-#include <limits>  // Para std::numeric_limits
+#include <limits> // Para std::numeric_limits
 
 int main() {
   // std::numeric_limits<int>::max() nos dá o maior valor que um int pode ter.
