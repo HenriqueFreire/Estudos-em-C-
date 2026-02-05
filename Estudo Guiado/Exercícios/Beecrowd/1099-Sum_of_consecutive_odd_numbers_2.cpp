@@ -11,8 +11,6 @@ int main() {
   for (int k = 0; k < N; ++k) { 
     int X, Y;
     std::cin >> X >> Y; 
-
-    
     
     int min_val = std::min(X, Y);
     int max_val = std::max(X, Y);
