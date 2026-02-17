@@ -32,7 +32,7 @@ class Cachorro : public Animal {
 public:
   Cachorro(const std::string& nome) : Animal(nome) {}
   ~Cachorro() override {
-    std::cout << "  ~Destrutor de Cachorro: " << nome_ << "\n";
+    std::cout << "  ~Destrutor de Cachorro: " << nome_ << '\n';
   }
 
   // 3. OVERRIDE:
@@ -48,7 +48,7 @@ class Gato : public Animal {
 public:
   Gato(const std::string& nome) : Animal(nome) {}
   ~Gato() override {
-    std::cout << "  ~Destrutor de Gato: " << nome_ << "\n";
+    std::cout << "  ~Destrutor de Gato: " << nome_ << '\n';
   }
 
   void fazerSom() const override {

@@ -73,7 +73,7 @@ public:
   }
 
   void imprimir() const {
-    std::cout << "      Buffer em " << dados_ << " | Tamanho: " << tamanho_ << "\n";
+    std::cout << "      Buffer em " << dados_ << " | Tamanho: " << tamanho_ << '\n';
   }
 
 private:
